@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `RotationPlugin::with_logical_wheel` (and `logical_wheel` /
+  `set_logical_wheel`): mouse-wheel scrolling keeps the reader's axes in a
+  rotated viewport, so turning the wheel scrolls vertical `ScrollArea`s on a
+  screen turned 90° or 270° (by default a wheel delta is rotated like a
+  trackpad swipe and became a sideways scroll). Off by default, so existing
+  users see no change.
+- `Rotation::inverse_transform_vec`, the inverse of `transform_vec`.
+
 ## [4.0.0] - 2026-10-31
 
 ### Changed

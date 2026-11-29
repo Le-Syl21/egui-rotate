@@ -110,6 +110,18 @@ impl Rotation {
         }
     }
 
+    /// Inverse of [`Self::transform_vec`]: a logical delta back to physical
+    /// screen space.
+    #[inline]
+    pub fn inverse_transform_vec(self, vec: Vec2) -> Vec2 {
+        match self {
+            Self::None => vec,
+            Self::CW90 => Vec2::new(vec.y, -vec.x),
+            Self::CW180 => Vec2::new(-vec.x, -vec.y),
+            Self::CW270 => Vec2::new(-vec.y, vec.x),
+        }
+    }
+
     /// Clockwise angle (radians) of the logical→physical mapping.
     ///
     /// This is the rotational part of [`Self::inverse_transform_pos`], expressed as
