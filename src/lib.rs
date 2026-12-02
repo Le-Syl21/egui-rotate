@@ -21,7 +21,9 @@
 //! ```
 //!
 //! That's it: pointer/touch input is remapped into the rotated space, the whole
-//! UI is rendered rotated, and directional OS cursor icons are remapped.
+//! UI is rendered rotated, and directional OS cursor icons are remapped. The
+//! mouse wheel keeps the reader's axes, so it scrolls the rotated UI up and
+//! down (see [`RotationPlugin::with_logical_wheel`]).
 //!
 //! ## Multiple windows
 //!

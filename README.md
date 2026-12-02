@@ -23,7 +23,9 @@ ctx.add_plugin(RotationPlugin::new(Rotation::CW90));
 
 That's the whole integration. Pointer/touch input is remapped into the rotated
 space, the entire UI is rendered rotated, and directional OS cursor icons are
-remapped to match.
+remapped to match. The mouse wheel keeps the reader's axes: turning it scrolls
+the rotated UI up and down, as on an upright screen
+(`with_logical_wheel(false)` rotates it like a trackpad swipe instead).
 
 ## Community & support
 

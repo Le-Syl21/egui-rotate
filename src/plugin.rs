@@ -112,9 +112,9 @@ pub struct RotationPlugin {
     #[cfg(feature = "software-cursor")]
     grab_active: bool,
 
-    /// Keep mouse-wheel scrolling in the reader's axes (see
-    /// [`Self::with_logical_wheel`]).
-    logical_wheel: bool,
+    /// Rotate mouse-wheel deltas like any other vector; `false` (the default)
+    /// keeps them in the reader's axes (see [`Self::with_logical_wheel`]).
+    rotate_wheel: bool,
 }
 
 impl RotationPlugin {
@@ -131,25 +131,27 @@ impl RotationPlugin {
     /// Keep mouse-wheel scrolling in the reader's axes: turning the wheel
     /// towards you scrolls a rotated UI down, as on an upright screen.
     ///
-    /// By default a wheel delta is rotated like any other vector, which suits
-    /// a trackpad (a swipe is a direction on the glass) but not a wheel: on a
-    /// screen turned 90°, a wheel turned "down" became a sideways scroll and
-    /// vertical [`egui::ScrollArea`]s did not move. With this on, every
-    /// `MouseWheel` event of a rotated viewport keeps its delta as the device
-    /// reported it.
+    /// **On by default.** Every `MouseWheel` event of a rotated viewport keeps
+    /// its delta as the device reported it, the same way the software cursor
+    /// applies mouse motion in the reader's frame: the wheel follows the
+    /// mouse. Turn it off to rotate wheel deltas like any other vector, which
+    /// only suits a trackpad driving the OS cursor on a turned screen (a swipe
+    /// is then a direction on the glass); with it off, on a screen turned
+    /// 90°, a wheel turned "down" becomes a sideways scroll and vertical
+    /// [`egui::ScrollArea`]s do not move.
     pub fn with_logical_wheel(mut self, on: bool) -> Self {
-        self.logical_wheel = on;
+        self.rotate_wheel = !on;
         self
     }
 
     /// Whether [`Self::with_logical_wheel`] is on.
     pub fn logical_wheel(&self) -> bool {
-        self.logical_wheel
+        !self.rotate_wheel
     }
 
     /// Change [`Self::with_logical_wheel`] at runtime.
     pub fn set_logical_wheel(&mut self, on: bool) {
-        self.logical_wheel = on;
+        self.rotate_wheel = !on;
     }
 
     fn rotation_for(&self, viewport: ViewportId) -> Rotation {
@@ -279,7 +281,7 @@ impl egui::Plugin for RotationPlugin {
         crate::input::rotate_raw_input(input, rotation);
 
         // A wheel is not a direction on the screen: give it back its own axes.
-        if self.logical_wheel {
+        if !self.rotate_wheel {
             for event in &mut input.events {
                 if let egui::Event::MouseWheel { delta, .. } = event {
                     *delta = rotation.inverse_transform_vec(*delta);

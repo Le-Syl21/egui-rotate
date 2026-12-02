@@ -1,5 +1,6 @@
 //! `with_logical_wheel`: a wheel turned "down" scrolls a rotated UI down,
-//! whatever the rotation, while the default keeps rotating wheel deltas.
+//! whatever the rotation; it is the default, and turning it off rotates
+//! wheel deltas like any other vector.
 
 use egui::{Event, MouseWheelSource, MouseWheelUnit, Plugin, Pos2, Rect, Vec2, ViewportId};
 use egui_rotate::{Rotation, RotationPlugin};
@@ -28,7 +29,7 @@ fn wheel_after(plugin: &mut RotationPlugin, delta: Vec2) -> Vec2 {
 }
 
 #[test]
-fn a_wheel_keeps_its_axes_when_asked() {
+fn a_wheel_keeps_its_axes_by_default() {
     let down = Vec2::new(0.0, -1.0);
     for rotation in [
         Rotation::None,
@@ -36,14 +37,15 @@ fn a_wheel_keeps_its_axes_when_asked() {
         Rotation::CW180,
         Rotation::CW270,
     ] {
-        let mut plugin = RotationPlugin::new(rotation).with_logical_wheel(true);
+        let mut plugin = RotationPlugin::new(rotation);
+        assert!(plugin.logical_wheel());
         assert_eq!(wheel_after(&mut plugin, down), down, "{rotation:?}");
     }
 }
 
 #[test]
-fn by_default_a_wheel_is_rotated_like_a_vector() {
-    let mut plugin = RotationPlugin::new(Rotation::CW90);
+fn turned_off_a_wheel_is_rotated_like_a_vector() {
+    let mut plugin = RotationPlugin::new(Rotation::CW90).with_logical_wheel(false);
     assert!(!plugin.logical_wheel());
     let down = Vec2::new(0.0, -1.0);
     assert_eq!(
