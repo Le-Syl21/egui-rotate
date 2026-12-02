@@ -771,7 +771,7 @@ fn demo_ui(
     if let Some(tex) = ferris {
         ui.add_space(12.0);
         ui.vertical_centered(|ui| {
-            let aspect = tex.size_vec2().x / tex.size_vec2().y;
+            let aspect = tex.resolution_vec2().x / tex.resolution_vec2().y;
             let w = (ui.available_width() - 16.0).clamp(80.0, 360.0);
             ui.image(egui::load::SizedTexture::new(
                 tex.id(),

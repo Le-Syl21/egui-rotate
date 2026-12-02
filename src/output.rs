@@ -13,6 +13,7 @@ use crate::Rotation;
 /// What gets transformed:
 /// - `clip_rect` (inverse-transformed and re-normalised via `Rect::from_two_pos`)
 /// - mesh `vertex.pos` (inverse-transformed)
+/// - the rect of a `Primitive::Clear`
 ///
 /// `PaintCallback` primitives are **not** rotated — custom callbacks are responsible
 /// for handling their own coordinate space (or you can wrap them).
@@ -39,11 +40,17 @@ pub fn transform_clipped_primitives(
         let max = rotation.inverse_transform_pos(primitive.clip_rect.max, logical_size);
         primitive.clip_rect = Rect::from_two_pos(min, max);
 
-        if let Primitive::Mesh(mesh) = &mut primitive.primitive {
-            for vertex in &mut mesh.vertices {
-                vertex.pos = rotation
-                    .inverse_transform_pos(Pos2::new(vertex.pos.x, vertex.pos.y), logical_size);
+        match &mut primitive.primitive {
+            Primitive::Mesh(mesh) => {
+                for vertex in &mut mesh.vertices {
+                    vertex.pos = rotation
+                        .inverse_transform_pos(Pos2::new(vertex.pos.x, vertex.pos.y), logical_size);
+                }
             }
+            Primitive::Clear(rect) => {
+                *rect = rotation.inverse_transform_rect(*rect, logical_size);
+            }
+            Primitive::Callback(_) => {}
         }
     }
 }

@@ -127,7 +127,7 @@ impl eframe::App for EframeDemo {
             if let Some(tex) = &self.ferris {
                 ui.add_space(8.0);
                 ui.vertical_centered(|ui| {
-                    let aspect = tex.size_vec2().x / tex.size_vec2().y;
+                    let aspect = tex.resolution_vec2().x / tex.resolution_vec2().y;
                     let w = (ui.available_width() - 16.0).clamp(80.0, 260.0);
                     ui.image(egui::load::SizedTexture::new(tex.id(), Vec2::new(w, w / aspect)));
                 });

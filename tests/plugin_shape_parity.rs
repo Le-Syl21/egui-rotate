@@ -51,6 +51,11 @@ fn logical_frame(ctx: &egui::Context, logical_size: Vec2) -> (Vec<ClippedShape>,
             BandShape::filled(points, Color32::BLUE)
                 .with_angle_and_pivot(0.3, Pos2::new(250.0, 50.0)),
         ));
+        // A punched-out transparent rect (egui 0.38)
+        painter.add(egui::Shape::Clear(Rect::from_min_size(
+            Pos2::new(150.0, 200.0),
+            Vec2::new(90.0, 40.0),
+        )));
     });
     out.textures_delta.clear(); // headless: no painter
     (out.shapes, out.pixels_per_point)
@@ -59,6 +64,7 @@ fn logical_frame(ctx: &egui::Context, logical_size: Vec2) -> (Vec<ClippedShape>,
 fn mesh_vertices(prim: &ClippedPrimitive) -> Vec<Pos2> {
     match &prim.primitive {
         Primitive::Mesh(m) => m.vertices.iter().map(|v| v.pos).collect(),
+        Primitive::Clear(r) => vec![r.min, r.max],
         Primitive::Callback(_) => Vec::new(),
     }
 }

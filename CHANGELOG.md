@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- egui 0.38 (`>=0.38, <0.39`). The major version tracks the breaking egui
+  bump; the egui-rotate API itself only gains the items below.
+
 ### Added
 
 - `RotationPlugin::with_logical_wheel` (and `logical_wheel` /
@@ -16,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   trackpad swipe and became a sideways scroll). Off by default, so existing
   users see no change.
 - `Rotation::inverse_transform_vec`, the inverse of `transform_vec`.
+- egui 0.38's `Shape::Clear` (and `Primitive::Clear` on the deprecated
+  post-tessellation path) is rotated: the cleared rect lands where it was
+  drawn on a turned screen.
 
 ## [4.0.0] - 2026-10-31
 

@@ -165,6 +165,11 @@ pub fn rotate_shape(shape: &mut Shape, rotation: Rotation, logical_size: Vec2) {
             }
         }
 
+        // An axis-aligned rect stays axis-aligned under a quarter-turn rotation.
+        Shape::Clear(rect) => {
+            *rect = rotation.inverse_transform_rect(*rect, logical_size);
+        }
+
         // Backend-specific painting: the callback owns its coordinate space and
         // cannot be rotated here. Documented limitation.
         Shape::Callback(_) => {}
