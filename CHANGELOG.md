@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - egui 0.38 (`>=0.38, <0.39`). The major version tracks the breaking egui
   bump; the egui-rotate API itself only gains the items below.
+- The minimum Rust version is now 1.95, which egui 0.38 requires.
 
 ### Added
 

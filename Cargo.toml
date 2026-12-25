@@ -2,7 +2,7 @@
 name = "egui-rotate"
 version = "5.0.0"
 edition = "2021"
-rust-version = "1.92"
+rust-version = "1.95"
 authors = ["Sylvain Gargasson <sylvain.gargasson@gmail.com>"]
 description = "Viewport rotation (0/90/180/270°) for egui as a plugin — transparent per-window input/output rotation and a rotated software cursor."
 keywords = ["egui", "rotation", "viewport", "kiosk", "pinball"]
